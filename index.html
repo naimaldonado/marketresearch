@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antídoto — Executive Strategic Intelligence Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- SIDEBAR NAV -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <img id="sidebar-logo-img" src="./images/logo.png" alt="Antídoto" />
+  </div>
+  <div class="sidebar-label">STRATEGY INTELLIGENCE</div>
+
+  <ul class="nav-list">
+    <li class="nav-item active" data-section="executive" onclick="navigateTo('executive')">
+      <span class="nav-icon">◈</span>
+      <span class="nav-text">Executive Summary</span>
+    </li>
+    <li class="nav-item" data-section="market" onclick="navigateTo('market')">
+      <span class="nav-icon">⟡</span>
+      <span class="nav-text">Market Transformation</span>
+    </li>
+    <li class="nav-item" data-section="opportunities" onclick="navigateTo('opportunities')">
+      <span class="nav-icon">◎</span>
+      <span class="nav-text">Opportunity Landscape</span>
+    </li>
+    <li class="nav-item" data-section="industries" onclick="navigateTo('industries')">
+      <span class="nav-icon">▦</span>
+      <span class="nav-text">Industry Intelligence</span>
+    </li>
+    <li class="nav-item" data-section="competitive" onclick="navigateTo('competitive')">
+      <span class="nav-icon">⊞</span>
+      <span class="nav-text">Competitive Landscape</span>
+    </li>
+    <li class="nav-item" data-section="geographic" onclick="navigateTo('geographic')">
+      <span class="nav-icon">◉</span>
+      <span class="nav-text">Geographic Strategy</span>
+    </li>
+    <li class="nav-item" data-section="positioning" onclick="navigateTo('positioning')">
+      <span class="nav-icon">⟴</span>
+      <span class="nav-text">New Positioning</span>
+    </li>
+    <li class="nav-item" data-section="revenue" onclick="navigateTo('revenue')">
+      <span class="nav-icon">▲</span>
+      <span class="nav-text">Revenue Evolution</span>
+    </li>
+    <li class="nav-item" data-section="services" onclick="navigateTo('services')">
+      <span class="nav-icon">⊡</span>
+      <span class="nav-text">Service Portfolio</span>
+    </li>
+    <li class="nav-item" data-section="roadmap" onclick="navigateTo('roadmap')">
+      <span class="nav-icon">→</span>
+      <span class="nav-text">Strategic Roadmap</span>
+    </li>
+    <li class="nav-item" data-section="icp" onclick="navigateTo('icp')">
+      <span class="nav-icon">⊕</span>
+      <span class="nav-text">ICP Intelligence</span>
+    </li>
+  </ul>
+
+  <div class="sidebar-meta">
+    <div class="meta-dot green"></div>
+    <span>Investigación validada · Mayo 2026</span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU TOGGLE -->
+<button class="mobile-toggle" onclick="toggleSidebar()">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-section">
+      <span class="topbar-title" id="section-title">Executive Summary</span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-badge">CONFIDENTIAL</span>
+      <span class="topbar-date">Mayo 2026</span>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- SECTION 1: EXECUTIVE SUMMARY -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section id="sec-executive" class="section active">
+
+    <div class="section-hero">
+      <div class="hero-eyebrow">DIAGNÓSTICO ESTRATÉGICO · MAYO 2026</div>
+      <h1 class="hero-title">El problema no es el mercado.<br><span class="accent">El problema es el posicionamiento.</span></h1>
+      <p class="hero-sub">Antídoto opera como un sistema de revenue pero se vende como agencia de marketing. Esa disonancia es la causa directa de los cierres tardíos, la presión de precio y las propuestas caídas. La ventana para corregirlo es de 12–18 meses.</p>
+    </div>
+
+    <!-- KPI CARDS — rendered by JS from DATA.kpis -->
+    <div class="kpi-grid" id="kpi-grid-container"></div>
+
+    <!-- HYPOTHESIS BOX -->
+    <div class="hypothesis-box">
+      <div class="hyp-icon">⬡</div>
+      <div class="hyp-content">
+        <div class="hyp-label">CONCLUSIÓN DE INVESTIGACIÓN · DATOS VALIDADOS</div>
+        <div class="hyp-title">El mercado digital mexicano crece. El segmento de agencias genéricas se comprime.</div>
+        <div class="hyp-text">$36B USD en nearshoring, e-commerce en +27% YoY y RevOps naciente en LATAM. Las empresas ya no compran <em>marketing</em> — compran <em>sistemas que generan revenue predecible.</em> Antídoto tiene la metodología para ser esa solución. Solo falta que el mercado lo vea así.</div>
+      </div>
+    </div>
+
+    <!-- KEY FINDINGS — rendered by JS from DATA.findings -->
+    <h2 class="subsection-title">Hallazgos clave de investigación</h2>
+    <div class="findings-grid" id="findings-grid-container"></div>
+
+    <!-- MRR PROJECTION CHART -->
+    <h2 class="subsection-title">Proyección MRR — Modelo Revenue Growth Partner</h2>
+    <div class="chart-card">
+      <div class="chart-header">
+        <span class="chart-title">Revenue mensual proyectado · Benchmarks LATAM RevOps 2026</span>
+        <span class="chart-badge">Basado en 50+ implementaciones RevOps en LATAM</span>
+      </div>
+      <div class="chart-wrap" style="height:240px">
+        <canvas id="mrrChart" role="img" aria-label="Proyección de MRR de Antídoto de $8k hoy hasta $160k en mes 24"></canvas>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- SECTION 2: MARKET TRANSFORMATION -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section id="sec-market" class="section">
+
+    <div class="page-header">
+      <h1>Market <span class="accent">Transformation</span></h1>
+      <p>Cambio estructural confirmado. Agencias tradicionales bajo presión. Revenue Systems emergiendo. La IA redefine qué vale y qué no.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <span class="chart-title">Tendencia: Agencias tradicionales vs. Revenue Systems</span>
+        </div>
+        <div class="chart-wrap" style="height:260px">
+          <canvas id="marketShiftChart" role="img" aria-label="Tendencia de mercado: agencias tradicionales decrecen, revenue systems crecen"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <span class="chart-title">Nivel de commoditización por servicio</span>
+        </div>
+        <div class="chart-wrap" style="height:260px">
+          <canvas id="commodityChart" role="img" aria-label="Nivel de commoditización por servicio: contenido y diseño casi eliminados por IA, RevOps y BI permanecen">Contenido 9.7, Diseño 9.3, RRSS 9.1, SEO 8.8, RevOps 1.5, BI 1.9, AI Automation 2.0.</canvas>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="subsection-title">Impacto de la IA por área de servicio</h2>
+    <div class="table-card">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Área de servicio</th>
+            <th>% Automatizable hoy</th>
+            <th>Velocidad de adopción IA</th>
+            <th>Valor humano residual</th>
+            <th>Recomendación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Copywriting / Contenido</td>
+            <td><div class="bar-cell"><div class="bar-fill" style="width:97%;background:#ff8f68"></div><span>97%</span></div></td>
+            <td><span class="badge badge-red">Inmediata</span></td>
+            <td>Voz de marca, estrategia editorial</td>
+            <td><span class="badge badge-red">Salir</span></td>
+          </tr>
+          <tr>
+            <td>Diseño gráfico básico</td>
+            <td><div class="bar-cell"><div class="bar-fill" style="width:93%;background:#ff8f68"></div><span>93%</span></div></td>
+            <td><span class="badge badge-red">Inmediata</span></td>
+            <td>UX estratégico, design systems</td>
+            <td><span class="badge badge-red">Salir</span></td>
+          </tr>
+          <tr>
+            <td>Community management</td>
+            <td><div class="bar-cell"><div class="bar-fill" style="width:91%;background:#ff8f68"></div><span>91%</span></div></td>
+            <td><span class="badge badge-red">Inmediata</span></td>
+            <td>Estrategia de marca, crisis</td>
+            <td><span class="badge badge-red">Salir</span></td>
+          </tr>
+          <tr>
+            <td>SEO orgánico clásico</td>
+            <td><div class="bar-cell"><div class="bar-fill" style="width:88%;background:#ff8f68"></div><span>88%</span></div></td>
+            <td><span class="badge badge-red">Alta</span></td>
+            <td>AEO / AI Search Optimization</td>
+            <td><span class="badge badge-amber">Pivotar a AEO</span></td>
+          </tr>
+          <tr>
+            <td>Reportes de métricas</td>
+            <td><div class="bar-cell"><div class="bar-fill" style="width:85%;background:#fbbf24"></div><span>85%</span></div></td>
+            <td><span class="badge badge-amber">Alta</span></td>
+            <td>Interpretación ejecutiva</td>
+            <td><span class="badge badge-amber">Automatizar</span></td>
+          </tr>
+          <tr>
+            <td>Performance / Ads ejecución</td>
+            <td><div class="bar-cell"><div class="bar-fill" style="width:72%;background:#fbbf24"></div><span>72%</span></div></td>
+            <td><span class="badge badge-amber">Media</span></td>
+            <td>Estrategia de funnel, ICP</td>
+            <td><span class="badge badge-amber">Pivotar</span></td>
+          </tr>
+          <tr>
+            <td>AEO — AI Search Optimization</td>
+            <td><div class="bar-cell"><div class="bar-fill" style="width:15%;background:#70fea7"></div><span>15%</span></div></td>
+            <td><span class="badge badge-green">Muy baja</span></td>
+            <td>Alta demanda · Cero competidores MX</td>
+            <td><span class="badge badge-green">Lanzar YA</span></td>
+          </tr>
+          <tr>
+            <td>Revenue Operations estratégico</td>
+            <td><div class="bar-cell"><div class="bar-fill" style="width:15%;background:#70fea7"></div><span>15%</span></div></td>
+            <td><span class="badge badge-green">Muy baja</span></td>
+            <td>Core — máxima demanda humana</td>
+            <td><span class="badge badge-green">Core service</span></td>
+          </tr>
+          <tr>
+            <td>AI Automation Systems</td>
+            <td><div class="bar-cell"><div class="bar-fill" style="width:20%;background:#70fea7"></div><span>20%</span></div></td>
+            <td><span class="badge badge-green">Baja</span></td>
+            <td>Diseño, integración, arquitectura</td>
+            <td><span class="badge badge-green">Escalar</span></td>
+          </tr>
+          <tr>
+            <td>BI Ejecutivo para PyMEs</td>
+            <td><div class="bar-cell"><div class="bar-fill" style="width:18%;background:#70fea7"></div><span>18%</span></div></td>
+            <td><span class="badge badge-green">Baja</span></td>
+            <td>Pocas firmas · Alta demanda</td>
+            <td><span class="badge badge-green">Escalar</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- SECTION 3: OPPORTUNITY LANDSCAPE -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section id="sec-opportunities" class="section">
+
+    <div class="page-header">
+      <h1>Opportunity <span class="accent">Landscape</span></h1>
+      <p>Océanos azules identificados, TAM/SAM/SOM y matriz de oportunidades priorizadas por datos de mercado.</p>
+    </div>
+
+    <h2 class="subsection-title">TAM / SAM / SOM — Mercado Antídoto</h2>
+    <div class="tam-grid">
+      <div class="tam-card">
+        <div class="tam-ring tam-total">
+          <div class="tam-label-inner">TAM</div>
+        </div>
+        <div class="tam-info">
+          <div class="tam-title">Total Addressable Market</div>
+          <div class="tam-value">$2.1B USD</div>
+          <div class="tam-desc">RevOps + AI automation + BI en México y LATAM (empresas $1M–$50M)</div>
+        </div>
+      </div>
+      <div class="tam-card">
+        <div class="tam-ring tam-served">
+          <div class="tam-label-inner">SAM</div>
+        </div>
+        <div class="tam-info">
+          <div class="tam-title">Serviceable Addressable Market</div>
+          <div class="tam-value">$420M USD</div>
+          <div class="tam-desc">Empresas $1M–$25M en MX con dolor de sistemas comerciales y sin RevOps</div>
+        </div>
+      </div>
+      <div class="tam-card">
+        <div class="tam-ring tam-obtainable">
+          <div class="tam-label-inner">SOM</div>
+        </div>
+        <div class="tam-info">
+          <div class="tam-title">Serviceable Obtainable Market</div>
+          <div class="tam-value">$9.6M USD</div>
+          <div class="tam-desc">Antídoto año 3: ~80 clientes a $10k/mes promedio · 3 verticales</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="subsection-title">Océanos Azules — Nichos confirmados por investigación</h2>
+    <div class="ocean-grid" id="ocean-grid-container"></div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- SECTION 4: INDUSTRY INTELLIGENCE -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section id="sec-industries" class="section">
+
+    <div class="page-header">
+      <h1>Industry <span class="accent">Intelligence</span></h1>
+      <p>Análisis comparativo por vertical — digitalización, urgencia, ticket y fit con el modelo Antídoto.</p>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-header">
+        <span class="chart-title">Matriz comparativa — Urgencia vs. Digitalización actual</span>
+        <span class="chart-badge">Tamaño de burbuja = Potencial de automatización</span>
+      </div>
+      <div class="chart-wrap" style="height:320px">
+        <canvas id="industryBubble" role="img" aria-label="Mapa de industrias por urgencia y nivel de digitalización actual">Real Estate y Manufactura con alta urgencia y baja digitalización representan la mayor oportunidad.</canvas>
+      </div>
+    </div>
+
+    <h2 class="subsection-title">Scoring detallado por vertical</h2>
+    <div class="industry-cards" id="industry-cards-container"></div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- SECTION 5: COMPETITIVE LANDSCAPE -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section id="sec-competitive" class="section">
+
+    <div class="page-header">
+      <h1>Competitive <span class="accent">Landscape</span></h1>
+      <p>Mapa de saturación, gaps de mercado y posicionamiento target de Antídoto en 2026.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <span class="chart-title">Saturación por segmento — Nivel de competencia (0–10)</span>
+        </div>
+        <div class="chart-wrap" style="height:280px">
+          <canvas id="saturationChart" role="img" aria-label="Saturación de competencia por segmento: rojo = saturado, verde = oportunidad">Contenido RRSS 9.8, Performance Ads 9.0, RevOps 2.5, BI PyMEs 1.8, AI Automation 2.1, AEO 1.2.</canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <span class="chart-title">Mapa de posicionamiento competitivo</span>
+        </div>
+        <div style="padding:20px">
+          <div class="positioning-map">
+            <div class="pos-axis-x">← Ejecución Táctica · Consultoría Estratégica →</div>
+            <div class="pos-axis-y">
+              <span>PyME</span>
+              <span>Enterprise</span>
+            </div>
+            <div class="pos-grid">
+              <div class="pos-competitor comp-traditional" style="left:12%;top:65%">
+                <div class="comp-dot"></div>
+                <div class="comp-label">Agencias<br>Genéricas</div>
+              </div>
+              <div class="pos-competitor comp-traditional" style="left:10%;top:45%">
+                <div class="comp-dot" style="background:#888"></div>
+                <div class="comp-label">Freelancers<br>IA</div>
+              </div>
+              <div class="pos-competitor comp-hubspot" style="left:40%;top:55%">
+                <div class="comp-dot" style="background:#ff8f68"></div>
+                <div class="comp-label">HubSpot<br>Partners</div>
+              </div>
+              <div class="pos-competitor comp-consulting" style="left:78%;top:18%">
+                <div class="comp-dot" style="background:#fbbf24"></div>
+                <div class="comp-label">Big 4 /<br>Consulting</div>
+              </div>
+              <div class="pos-competitor comp-antidoto" style="left:58%;top:48%">
+                <div class="comp-dot" style="background:#70fea7;width:18px;height:18px"></div>
+                <div class="comp-label" style="color:#70fea7;font-weight:600">ANTÍDOTO<br>TARGET</div>
+              </div>
+              <div class="pos-empty">
+                <div class="empty-zone" style="left:42%;top:38%;width:32%;height:38%">
+                  <span>WHITESPACE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="subsection-title">Gaps de mercado confirmados</h2>
+    <div class="gaps-grid">
+      <div class="gap-card">
+        <div class="gap-icon" style="color:#725ddb">⊕</div>
+        <div class="gap-title">Gap de Integración Técnica</div>
+        <div class="gap-desc">Muchas agencias configuran CRMs, pero muy pocas construyen flujos con n8n/Make + LLMs para calificar leads automáticamente. Este skill combinado es escaso en México y cobra 3–5× más que performance puro.</div>
+      </div>
+      <div class="gap-card">
+        <div class="gap-icon" style="color:#70fea7">⊞</div>
+        <div class="gap-title">Gap AEO (AI Search)</div>
+        <div class="gap-desc">Antídoto ya menciona posicionamiento en ChatGPT, Gemini y Perplexity en su portafolio. En Mayo 2026, prácticamente ninguna agencia mexicana lo vende como servicio estructurado. Es el SEO de los próximos 3 años.</div>
+      </div>
+      <div class="gap-card">
+        <div class="gap-icon" style="color:#ff8f68">◎</div>
+        <div class="gap-title">Gap Geográfico</div>
+        <div class="gap-desc">La consultoría RevOps sofisticada está concentrada en CDMX. MTY captura el 20% del nearshoring ($7.2B) y GDL/QRO crecen como hubs industriales. Sin un solo proveedor RevOps local calificado.</div>
+      </div>
+      <div class="gap-card">
+        <div class="gap-icon" style="color:#a78bfa">▦</div>
+        <div class="gap-title">Gap de Verticalización</div>
+        <div class="gap-desc">Nadie en México ofrece paquetes por industria: "Sistema para Desarrolladoras", "Motor de Pacientes para Clínicas", "Pipeline B2B para Distribuidoras". La verticalización reduce fricción de venta y sube precio percibido.</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- SECTION 6: GEOGRAPHIC STRATEGY -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section id="sec-geographic" class="section">
+
+    <div class="page-header">
+      <h1>Geographic <span class="accent">Strategy</span></h1>
+      <p>Ciudades con mayor densidad de ICP y menor competencia especializada en RevOps + AI Automation.</p>
+    </div>
+
+    <div class="geo-grid" id="geo-cards-container"></div>
+
+    <h2 class="subsection-title">Estrategia de expansión geográfica</h2>
+    <div class="table-card">
+      <table class="data-table">
+        <thead>
+          <tr><th>Ciudad / Región</th><th>Prioridad</th><th>Score</th><th>Empresas ICP est.</th><th>Competencia RevOps</th><th>Hipótesis clave</th></tr>
+        </thead>
+        <tbody id="geo-table-body"></tbody>
+      </table>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- SECTION 7: NEW POSITIONING -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section id="sec-positioning" class="section">
+
+    <div class="page-header">
+      <h1>New <span class="accent">Positioning</span></h1>
+      <p>La transición narrativa y comercial de Antídoto — del lenguaje de agencia al lenguaje de revenue.</p>
+    </div>
+
+    <div class="transform-container">
+      <div class="transform-from">
+        <div class="tf-label">DE</div>
+        <div class="tf-title">Agencia de<br>Marketing Digital</div>
+        <div class="tf-sub">Ejecución táctica · Vanity metrics · CMO buyer</div>
+        <div class="tf-tags">
+          <span class="tf-tag dead">Social media management</span>
+          <span class="tf-tag dead">Diseño gráfico rutinario</span>
+          <span class="tf-tag dead">Reportes de alcance</span>
+          <span class="tf-tag dead">Ads ejecución</span>
+          <span class="tf-tag dead">Copy y contenido</span>
+        </div>
+        <div class="tf-ticket">Ticket: $800–2,000/mes · Alta rotación</div>
+      </div>
+
+      <div class="transform-arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-text">PIVOTE<br>ESTRATÉGICO</div>
+        <div class="arrow-head">→</div>
+      </div>
+
+      <div class="transform-to">
+        <div class="tf-label to-label">HACIA</div>
+        <div class="tf-title to-title">Revenue Growth<br><span class="accent">Partner</span></div>
+        <div class="tf-sub to-sub">Revenue systems · ROI medible · CEO/CFO buyer</div>
+        <div class="tf-tags">
+          <span class="tf-tag alive">Revenue Operations</span>
+          <span class="tf-tag alive">AI Automation Systems</span>
+          <span class="tf-tag alive">AEO — AI Search Positioning</span>
+          <span class="tf-tag alive">CRM Architecture</span>
+          <span class="tf-tag alive">Executive BI Dashboards</span>
+          <span class="tf-tag alive">Fractional CRO</span>
+        </div>
+        <div class="tf-ticket to-ticket">Ticket: $3,000–10,000/mes · Retención 12+ meses</div>
+      </div>
+    </div>
+
+    <h2 class="subsection-title">Cambio de lenguaje comercial</h2>
+    <div class="message-grid">
+      <div class="msg-row">
+        <div class="msg-old">"Te hacemos crecer en redes sociales"</div>
+        <div class="msg-arrow">→</div>
+        <div class="msg-new">"Diseñamos el sistema que convierte visibilidad en revenue medible con métricas de CEO"</div>
+      </div>
+      <div class="msg-row">
+        <div class="msg-old">"Manejamos tus campañas de Google/Meta"</div>
+        <div class="msg-arrow">→</div>
+        <div class="msg-new">"Construimos la arquitectura de adquisición con atribución completa del primer clic al cierre"</div>
+      </div>
+      <div class="msg-row">
+        <div class="msg-old">"Te entregamos reportes mensuales"</div>
+        <div class="msg-arrow">→</div>
+        <div class="msg-new">"Tu CEO tiene un dashboard en tiempo real con pipeline activo, citas y ventas cerradas"</div>
+      </div>
+      <div class="msg-row">
+        <div class="msg-old">"Somos una agencia de marketing digital"</div>
+        <div class="msg-arrow">→</div>
+        <div class="msg-new">"Somos tu Revenue Growth Partner: del lead al cierre, no solo clics"</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- SECTION 8: REVENUE EVOLUTION -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section id="sec-revenue" class="section">
+
+    <div class="page-header">
+      <h1>Revenue Model <span class="accent">Evolution</span></h1>
+      <p>Comparación del mix de ingresos actual vs. el nuevo modelo de alto margen y alta retención.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <span class="chart-title">Mix de ingresos actual</span>
+          <span class="chart-badge" style="background:rgba(255,143,104,0.15);color:#ff8f68">Modelo viejo</span>
+        </div>
+        <div class="chart-wrap" style="height:220px">
+          <canvas id="revenueOldChart" role="img" aria-label="Mix de ingresos actual: 35% igualas marketing, 45% proyectos, 20% ads">35% igualas marketing, 45% proyectos one-shot, 20% manejo de ads.</canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <span class="chart-title">Mix de ingresos objetivo</span>
+          <span class="chart-badge" style="background:rgba(112,254,167,0.15);color:#70fea7">Modelo nuevo</span>
+        </div>
+        <div class="chart-wrap" style="height:220px">
+          <canvas id="revenueNewChart" role="img" aria-label="Mix de ingresos objetivo: 40% RevOps retainer, 25% AI Automation, 20% BI, 15% Fractional CRO">40% RevOps retainer, 25% AI Automation, 20% BI Dashboards, 15% Fractional CRO.</canvas>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="subsection-title">Benchmark de pricing — Mercado LATAM 2026</h2>
+    <div class="pricing-grid" id="pricing-grid-container"></div>
+
+    <div class="insight-box">
+      <div class="ib-icon">💡</div>
+      <div class="ib-content">
+        <strong>Arbitraje geográfico validado (RevOps LATAM, 2026):</strong> Un RevOps profesional en EE.UU. cuesta 60% más que en LATAM. Antídoto puede ofrecer calidad de firma norteamericana a precios competitivos regionales — ventaja estructural defensible por 3–5 años. El punto de fuga más crítico del funnel actual es post-propuesta: el asistente IA debe cerrarse antes de activar SEM.
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- SECTION 9: SERVICE PORTFOLIO -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section id="sec-services" class="section">
+
+    <div class="page-header">
+      <h1>Service <span class="accent">Portfolio</span></h1>
+      <p>Qué eliminar, qué automatizar, qué productizar y qué escalar. Basado en margen, demanda y capacidades actuales.</p>
+    </div>
+
+    <div class="portfolio-matrix">
+      <div class="matrix-quad q-scale">
+        <div class="q-label">ESCALAR</div>
+        <div class="q-subtitle">Alto valor · Alta demanda · Baja competencia</div>
+        <div class="q-items">
+          <div class="q-item">Revenue Operations (RevOps retainer)</div>
+          <div class="q-item">AI Automation Systems (n8n/Make + LLMs)</div>
+          <div class="q-item">AEO — AI Search Positioning</div>
+          <div class="q-item">Executive BI Dashboards (Looker/PowerBI)</div>
+          <div class="q-item">Fractional CRO / RevOps Director</div>
+        </div>
+        <div class="q-ticket">$3k–10k/mes · Margen 75–82%</div>
+      </div>
+      <div class="matrix-quad q-productize">
+        <div class="q-label">PRODUCTIZAR</div>
+        <div class="q-subtitle">Repetible · Empaquetable por vertical</div>
+        <div class="q-items">
+          <div class="q-item">Revenue Diagnostic (entrada $800–1,500)</div>
+          <div class="q-item">CRM Architecture + Setup por vertical</div>
+          <div class="q-item">Attribution System + BI básico</div>
+          <div class="q-item">Performance + automatización híbrida</div>
+        </div>
+        <div class="q-ticket">$2k–5k/mes · Margen 62–70%</div>
+      </div>
+      <div class="matrix-quad q-automate">
+        <div class="q-label">AUTOMATIZAR</div>
+        <div class="q-subtitle">Si se mantiene, que sea sin manos humanas</div>
+        <div class="q-items">
+          <div class="q-item">Email automation flows</div>
+          <div class="q-item">WhatsApp nurturing básico</div>
+          <div class="q-item">Reporting automatizado a cliente</div>
+        </div>
+        <div class="q-ticket">Solo si alimenta sistemas mayores</div>
+      </div>
+      <div class="matrix-quad q-kill">
+        <div class="q-label">ELIMINAR</div>
+        <div class="q-subtitle">Salir en 6–12 meses · IA los hace gratis</div>
+        <div class="q-items">
+          <div class="q-item">Community management rutinario</div>
+          <div class="q-item">Diseño gráfico sin sistema</div>
+          <div class="q-item">Copy / contenido genérico manual</div>
+          <div class="q-item">Reportes manuales mensuales</div>
+        </div>
+        <div class="q-ticket">Canibaliza tiempo · Margen bajo · IA lo elimina</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- SECTION 10: STRATEGIC ROADMAP -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section id="sec-roadmap" class="section">
+
+    <div class="page-header">
+      <h1>Strategic <span class="accent">Roadmap</span></h1>
+      <p>Plan de ejecución en 4 fases para los próximos 24 meses — con KPIs concretos por fase.</p>
+    </div>
+
+    <div class="roadmap-container" id="roadmap-container"></div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- SECTION 11: ICP INTELLIGENCE -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <section id="sec-icp" class="section">
+
+    <div class="page-header">
+      <h1>ICP <span class="accent">Intelligence</span></h1>
+      <p>Perfil del cliente ideal — señales de compra, objeciones reales y modelo de calificación.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="chart-card">
+        <div class="chart-header">
+          <span class="chart-title">Scoring del ICP ideal — Perfil comprador objetivo</span>
+        </div>
+        <div class="chart-wrap" style="height:260px">
+          <canvas id="icpRadar" role="img" aria-label="Radar del perfil de cliente ideal: alta urgencia, capacidad de pago, ROI demostrable en 60 días"></canvas>
+        </div>
+      </div>
+      <div class="icp-profile">
+        <div class="icp-title">Perfil de cliente ideal (ICP)</div>
+        <div class="icp-rows">
+          <div class="icp-row">
+            <span class="icp-label">Tamaño empresa</span>
+            <span class="icp-val">10–200 empleados</span>
+          </div>
+          <div class="icp-row">
+            <span class="icp-label">Revenue anual</span>
+            <span class="icp-val">$5M–$25M MXN mínimo</span>
+          </div>
+          <div class="icp-row">
+            <span class="icp-label">Ticket servicio/producto</span>
+            <span class="icp-val">&gt;$20,000 MXN promedio</span>
+          </div>
+          <div class="icp-row">
+            <span class="icp-label">Rol de compra</span>
+            <span class="icp-val">CEO / Dir. Comercial / CFO</span>
+          </div>
+          <div class="icp-row">
+            <span class="icp-label">Stack tecnológico</span>
+            <span class="icp-val">CRM ausente o deficiente</span>
+          </div>
+          <div class="icp-row">
+            <span class="icp-label">Verticales prioritarias</span>
+            <span class="icp-val">RE · Salud · Manufactura B2B · SaaS</span>
+          </div>
+          <div class="icp-row">
+            <span class="icp-label">Geografía</span>
+            <span class="icp-val">MTY · CDMX · GDL · QRO · Austin TX</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="subsection-title">Señales de compra — Triggers de calificación inmediata</h2>
+    <div class="triggers-grid">
+      <div class="trigger-card t1">
+        <div class="trigger-icon">⟡</div>
+        <div class="trigger-quote">"No sé de dónde vienen mis mejores clientes"</div>
+        <div class="trigger-service">→ Attribution System + BI Dashboard ejecutivo</div>
+      </div>
+      <div class="trigger-card t2">
+        <div class="trigger-icon">⟡</div>
+        <div class="trigger-quote">"Tenemos leads pero no cierran o se pierden"</div>
+        <div class="trigger-service">→ CRM Architecture + AI Automation + Pipeline</div>
+      </div>
+      <div class="trigger-card t3">
+        <div class="trigger-icon">⟡</div>
+        <div class="trigger-quote">"Invertimos en marketing pero no sé qué funciona"</div>
+        <div class="trigger-service">→ Full RevOps Stack + Attribution completa</div>
+      </div>
+      <div class="trigger-card t4">
+        <div class="trigger-icon">⟡</div>
+        <div class="trigger-quote">"Los vendedores no hacen el seguimiento correcto"</div>
+        <div class="trigger-service">→ AI Automation WhatsApp + CRM Workflows + Training</div>
+      </div>
+    </div>
+
+    <h2 class="subsection-title">Las 5 objeciones reales (y cómo neutralizarlas)</h2>
+    <div class="table-card">
+      <table class="data-table">
+        <thead>
+          <tr><th>Objeción</th><th>Lo que realmente piensan</th><th>Respuesta de sistema</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Surgieron otras prioridades</td>
+            <td>No ven el costo de NO actuar ahora</td>
+            <td>Cuantificar leads perdidos por mes sin sistema</td>
+          </tr>
+          <tr>
+            <td>No tenemos presupuesto</td>
+            <td>No entienden el ROI, lo ven como gasto</td>
+            <td>Revenue Diagnostic: demostrar potencial antes de invertir</td>
+          </tr>
+          <tr>
+            <td>Encontramos uno más económico</td>
+            <td>Precio = el diferenciador que perciben</td>
+            <td>Mostrar casos con métricas de cierre, no de alcance</td>
+          </tr>
+          <tr>
+            <td>Lo haremos internamente / con IA</td>
+            <td>Creen que contenido = revenue</td>
+            <td>Distinguir herramienta vs. sistema: IA genera contenido, no pipeline</td>
+          </tr>
+          <tr>
+            <td>El proyecto aún no está listo</td>
+            <td>Miedo a gastar sin resultados</td>
+            <td>Diagnóstico primero: bajo riesgo, alta certidumbre</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="entry-box">
+      <div class="entry-icon">▲</div>
+      <div class="entry-content">
+        <div class="entry-title">Revenue Diagnostic — Producto de entrada ideal</div>
+        <div class="entry-desc">Diagnóstico comercial de 2–3 semanas que mapea el sistema de revenue actual, identifica fugas de leads y cuantifica oportunidades de mejora con datos reales del cliente. Precio: $800–$1,500 USD. Objetivo: convertir a retención de $2k–$8k/mes. <strong>Este es el pie en la puerta. No vender iguala, vender diagnóstico primero.</strong></div>
+      </div>
+      <div class="entry-price">$800–1,500 USD</div>
+    </div>
+
+  </section>
+
+</main>
+
+<script src="data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
